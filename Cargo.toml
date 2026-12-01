@@ -16,7 +16,7 @@ camino = { version = "1.2.6", features = [ "serde1" ] }
 deviantart = { git = "https://github.com/adumbidiot/deviantart-rs", default-features = false, features = [ "rustls-tls" ] }
 iqdb = { path = "./lib/iqdb-rs", default-features = false, features = [ "rustls" ] }
 itoa = "1.0.18"
-jiff = "0.2.40"
+jiff = "1.0.3"
 mimalloc = "0.1.52"
 nd-async-rusqlite = { version = "0.1.0", features = [ "bundled", "trace", "wal-pool", "fallible_uint" ] }
 nd-util = { git = "https://github.com/nathaniel-daniel/nd-util-rs", features = [ "download-to-path", "drop-remove-path", "arc-anyhow-error" ] }
@@ -36,7 +36,7 @@ serde = { version = "1.0.229", features = [ "derive" ] }
 serenity = { version = "0.12.5", features = [ "client", "rustls_backend", "voice", "cache" ], default-features = false }
 serde_json = "1.0.154"
 # We want to match vello_cpu's version here.
-skrifa = "=0.44.0"
+skrifa = "=0.50.0"
 songbird = { version = "0.6.1", features = [ "backend-mousiki" ] }
 thiserror = "2.0.21"
 tic-tac-toe = { path = "lib/tic-tac-toe-rs" }
@@ -53,7 +53,7 @@ tracing-subscriber = { version = "0.3.23", features = [ "env-filter", "fmt" ] }
 ugg = { version = "0.0.0", features = [ "rustls" ], default-features = false, path = "lib/ugg-rs" }
 urban-dictionary = { path = "./lib/urban-dictionary-rs", default-features = false, features = [ "rustls" ] }
 url = "2.5.8"
-vello_cpu = { version = "0.3.0", features = [ "png", "std", "text", "u8_pipeline" ], default-features = false }
+vello_cpu = { version = "0.4.0", features = [ "png", "std", "text", "u8_pipeline" ], default-features = false }
 xkcd = { path = "lib/xkcd-rs", default-features = false, features = [ "rustls" ] }
 yodaspeak = { path = "lib/yodaspeak-rs", default-features = false, features = [ "rustls" ] }
 zalgo = { git = "https://github.com/nathaniel-daniel/zalgo-rs", default-features = false }
