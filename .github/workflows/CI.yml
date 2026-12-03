@@ -1,5 +1,5 @@
 name: CI
-'on':
+"on":
   push:
     branches:
       - master
@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        
+
       - name: Cache
         uses: actions/cache@v6
         with:
@@ -25,25 +25,25 @@ jobs:
             ~/.cargo/git/db/
             target/
           key: ${{ runner.os }}-lint-cargo-${{ hashFiles('**/Cargo.lock') }}
-          
+
       - name: Run `apt-get update`
         run: sudo apt-get update
-        
+
       - name: Install Protobuf Compiler
         run: sudo apt-get install -y protobuf-compiler
-      
+
       - name: Clippy
         run: cargo clippy --tests --all --all-features -- -D warnings
-        
+
   # We use nightly options for formatting,
-  # so split linting to add freedom to choose toolchains for the rest of the linting steps.       
+  # so split linting to add freedom to choose toolchains for the rest of the linting steps.
   lint-rustfmt:
     name: Lint RustFmt
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        
+
       - name: Cache
         uses: actions/cache@v6
         with:
@@ -54,32 +54,32 @@ jobs:
             ~/.cargo/git/db/
             target/
           key: ${{ runner.os }}-lint-rustfmt-cargo-${{ hashFiles('**/Cargo.lock') }}
-      
+
       - name: Install Nightly RustFmt
         uses: dtolnay/rust-toolchain@nightly
         with:
           components: rustfmt
-          
+
       - name: RustFmt
         run: cargo fmt -- --check --color always
-          
+
   Deny:
     name: Deny
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        
+
       - name: Deny
         uses: EmbarkStudios/cargo-deny-action@v2
-        
+
   Build:
     name: Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        
+
       - name: Cache
         uses: actions/cache@v6
         with:
@@ -90,33 +90,33 @@ jobs:
             ~/.cargo/git/db/
             target/
           key: ${{ runner.os }}-build-cargo-${{ hashFiles('**/Cargo.lock') }}
-            
+
       - name: Run `apt-get update`
         run: sudo apt-get update
-            
+
       - name: Install FFMpeg
         run: sudo apt-get install -y ffmpeg
-        
+
       - name: Install Protobuf Compiler
         run: sudo apt-get install -y protobuf-compiler
-        
+
       - name: Print FFMpeg Version
         run: ffmpeg -version
-        
+
       - name: List Thermal Zones
         run: ls -la /sys/class/thermal/
-        
+
       - name: List CPUs
         run: ls -la /sys/devices/system/cpu/cpu*
-        
+
       - name: Build Pikadick
         run: cargo build --verbose
-        
+
       - name: Build All
         run: cargo build --verbose --all --all-features
-        
+
       - name: Run Tests
         run: cargo test --all --verbose
-        
+
       - name: Build Docs
         run: cargo doc --verbose --all
