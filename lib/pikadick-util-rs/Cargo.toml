@@ -12,7 +12,7 @@ futures = { version = "0.3.34", features = ["std"], default-features = false, op
 tokio = { version = "1.54.1", default-features = false, optional = true }
 
 [dev-dependencies]
-tokio = { version = "1.54.1", features = [ "macros" ] }
+tokio = { version = "1.54.1", features = ["macros"] }
 
 [features]
 async_lock_file = ["anyhow", "fslock", "tokio", "tokio/sync", "tokio/rt"]

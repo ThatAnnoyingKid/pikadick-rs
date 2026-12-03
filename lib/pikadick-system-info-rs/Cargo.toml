@@ -11,12 +11,23 @@ platforms = "4.4.0"
 thiserror = "2.0.21"
 
 [target.'cfg(target_os = "windows")'.dependencies]
-windows-sys = { version = "0.61.2", features = [ "Win32_System_SystemInformation", "Win32_System_WindowsProgramming", "Win32_Foundation", "Win32_System_Diagnostics_Debug", "Win32_System_SystemServices", "Win32_System_Threading", "Wdk_System_SystemServices", "Win32_System_ProcessStatus", "Win32_System_Power", "Win32_System_Performance" ] }
+windows-sys = { version = "0.61.2", features = [
+  "Win32_System_SystemInformation",
+  "Win32_System_WindowsProgramming",
+  "Win32_Foundation",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_SystemServices",
+  "Win32_System_Threading",
+  "Wdk_System_SystemServices",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Power",
+  "Win32_System_Performance",
+] }
 bitflags = "2.13.2"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-nix = { version = "0.31.4", features = [ "hostname", "feature" ], default-features = false }
+nix = { version = "0.31.4", features = ["hostname", "feature"], default-features = false }
 libc = "0.2.191"
 
 [dev-dependencies]
-time = { version = "0.3.55", features = [ "local-offset" ] }
+time = { version = "0.3.55", features = ["local-offset"] }

@@ -1,14 +1,14 @@
 [package]
 name = "open-graph"
 version = "0.0.0"
-authors = [ "adumbidiot <nathaniel.daniel23@outlook.com>" ]
+authors = ["adumbidiot <nathaniel.daniel23@outlook.com>"]
 edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [[bin]]
 name = "open-graph"
 path = "src/main.rs"
-required-features = [ "cli" ]
+required-features = ["cli"]
 
 [dependencies]
 scraper = { version = "0.29.0", default-features = false }
@@ -23,31 +23,12 @@ tokio = { version = "1.54.1", optional = true }
 
 [features]
 default = []
-client = [
-    "reqwest",
-    "tokio",
-    "tokio/rt",
-]
+client = ["reqwest", "tokio", "tokio/rt"]
 
-client-default-tls = [
-    "client",
-    "reqwest/default-tls"
-]
+client-default-tls = ["client", "reqwest/default-tls"]
 
-client-native-tls = [
-    "client",
-    "reqwest/native-tls"
-]
+client-native-tls = ["client", "reqwest/native-tls"]
 
-client-rustls = [
-    "client",
-    "reqwest/rustls"
-]
+client-rustls = ["client", "reqwest/rustls"]
 
-cli = [ 
-    "anyhow",
-    "argh",
-    "client",
-    "tokio/rt-multi-thread",
-    "tokio/fs",
-]
+cli = ["anyhow", "argh", "client", "tokio/rt-multi-thread", "tokio/fs"]
