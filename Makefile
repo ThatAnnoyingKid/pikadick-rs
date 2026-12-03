@@ -14,4 +14,4 @@ deploy:
 	deploy-deb target/${TARGET}/debian/${DEB_NAME} ${HOST}
 
 fmt:
-	pnpx oxfmt **/Cargo.toml deny.toml
+	pnpx oxfmt **/Cargo.toml deny.toml rustfmt.toml
