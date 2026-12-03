@@ -9,47 +9,40 @@ targets = [
 ]
 
 [advisories]
-ignore = [    
-    # Blocked on songbird removing derivative
-    "RUSTSEC-2024-0388",
-    
+ignore = [
     # Blocked on serenity
     "RUSTSEC-2026-0104",
     "RUSTSEC-2026-0099",
     "RUSTSEC-2026-0098",
     "RUSTSEC-2026-0049",
-    
-    # Blocked on songbird
-    "RUSTSEC-2024-0384",
-    
+
     # Blocked on serenity 13.
     # Serenity devs claim this can be ignored.
     # Joy.
     "RUSTSEC-2026-0382",
-    
+
     # Blocked on serenity 13.
     # Joy.
     "RUSTSEC-2026-0349",
     "RUSTSEC-2026-0346",
-    
+
     # Blocked on songbird updating ringbuf.
     # Joy.
     "RUSTSEC-2026-0293",
-    
+
     # Blocked on davey updating openmls_rust_crypto.
     # Joy.
     "RUSTSEC-2026-0207",
     "RUSTSEC-2026-0208",
     "RUSTSEC-2026-0212",
-    
+
     # Blocked on davey updating p256.
     # Joy.
     "RUSTSEC-2026-0387",
-    
-    # Blocked on davey updating openmls
+
+    # Blocked on openmls_basic_credential updating ed25519-dalek.
     # Joy.
-    "RUSTSEC-2026-0441",
-    
+    "RUSTSEC-2026-0620",
 ]
 
 [licenses]
@@ -105,14 +98,14 @@ multiple-versions = "warn"
 highlight = "all"
 skip = [
     # { name = "windows-sys", version = "0" },
-    
+
     # Blocked on ecosystem moving to syn 2
     { name = "syn", version = "1.0.109" },
-    
+
     # Blocked on ecosystem moving to bitflags 2
     { name = "bitflags", version = "1.3.2" },
-    
-    { name = "windows-sys", version = "0.52.0" }, 
+
+    { name = "windows-sys", version = "0.52.0" },
     { name = "webpki-roots", version = "0.26.11" },
     { name = "tokio-rustls", version = "0.25.0" },
     { name = "thiserror-impl", version = "1.0.69" },
@@ -150,37 +143,37 @@ skip = [
 ]
 
 # Mostly soundness denies since the advisory lacks a section for soundess bugs
-deny = [    
+deny = [
     # This is basically Rust written like C.
     { name = "sled", version = "*" },
-    
+
     # The general idea seems unsound, and the current version does contain UB.
     # https://github.com/Kimundi/owning-ref-rs/issues/71
     { name = "owning_ref", version = "*" },
-    
+
     # It's a crate only intended for testing; people insist on using it for some reason.
     # https://crates.io/crates/markup5ever_rcdom/0.1.0
     { name = "markup5ever_rcdom", version = "0.1.0" },
-    
+
     # https://github.com/RustSec/advisory-db/issues/826
     { name = "totally-safe-transmute", version = "*" },
-    
+
     # https://github.com/RustSec/advisory-db/issues/743
     { name = "fast-floats", version = "*" },
-    
+
     # https://github.com/RustSec/advisory-db/issues/913
     { name = "hexchat", version = ">=0.3.0" },
-    
+
     # https://github.com/RustSec/advisory-db/issues/613
     { name = "out-reference", version = "*" },
-    
+
     # https://github.com/rustsec/advisory-db/issues/1175
     { name = "futures-intrusive", version = "*" },
-    
+
     # https://github.com/rustsec/advisory-db/issues/1173
     { name = "prettytables-rs", version = "*" },
-    
-    # Makes cross-comp a pain. 
+
+    # Makes cross-comp a pain.
     # This is commented out as cargo-deny does not seem to pick it up as disabled through features
     # { name = "openssl", version = "*" },
 ]
