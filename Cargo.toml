@@ -18,7 +18,7 @@ iqdb = { path = "./lib/iqdb-rs", default-features = false, features = [ "rustls"
 itoa = "1.0.19"
 jiff = "0.2.46"
 mimalloc = "0.1.52"
-nd-async-rusqlite = { version = "0.1.0", features = [ "bundled", "trace", "wal-pool", "fallible_uint" ] }
+nd-async-rusqlite = { version = "0.2.0", features = [ "bundled", "trace", "wal-pool", "fallible_uint" ] }
 nd-util = { git = "https://github.com/nathaniel-daniel/nd-util-rs", features = [ "download-to-path", "drop-remove-path", "arc-anyhow-error" ] }
 nekos = { path = "./lib/nekos-rs", default-features = false, features = [ "rustls" ] }
 poise = "0.7.1"
@@ -30,7 +30,7 @@ rand = "0.10.4"
 regex = "1.13.2"
 rule34 = { path = "./lib/rule34-rs", default-features = false, features = [ "rustls" ] }
 # This is needed as nd-async-rusqlite lacks a "blob" feature.
-rusqlite = { version = "=0.40.2", features = [ "blob" ] }
+rusqlite = { version = "=0.43.0", features = [ "blob" ] }
 sauce-nao = { git = "https://github.com/adumbidiot/sauce-nao-rs", default-features = false, features = [ "rustls" ] }
 serde = { version = "1.0.229", features = [ "derive" ] }
 serenity = { version = "0.12.5", features = [ "client", "rustls_backend", "voice", "cache" ], default-features = false }
@@ -164,7 +164,7 @@ strip = false
 
 [workspace]
 resolver = "3"
-members = [ 
+members = [
     "lib/*"
 ]
 
