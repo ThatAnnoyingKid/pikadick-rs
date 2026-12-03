@@ -3505,7 +3505,6 @@ dependencies = [
  "rand 0.10.4",
  "regex",
  "rule34",
- "rusqlite",
  "sauce-nao",
  "serde",
  "serde_json",
