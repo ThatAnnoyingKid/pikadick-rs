@@ -97,7 +97,8 @@ license-files = [
 multiple-versions = "warn"
 highlight = "all"
 skip = [
-    # { name = "windows-sys", version = "0" },
+    { name = "windows-sys", version = "0" },
+    { name = "windows-link", version = "0" },
 
     # Blocked on ecosystem moving to syn 2
     { name = "syn", version = "1.0.109" },

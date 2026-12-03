@@ -33,7 +33,7 @@ fn format_uptime(value: Duration) -> anyhow::Result<String> {
         .spacing(jiff::fmt::friendly::Spacing::BetweenUnitsAndDesignators)
         .designator(jiff::fmt::friendly::Designator::Verbose);
 
-    let now = jiff::Timestamp::now().to_zoned(jiff::tz::TimeZone::UTC);
+    let now = jiff::Timestamp::now().to_zoned_datetime(jiff::tz::TimeZone::UTC);
     let span = jiff::Span::try_from(value).context("Failed to create span")?;
     let round_options = jiff::SpanRound::new()
         .smallest(jiff::Unit::Second)
