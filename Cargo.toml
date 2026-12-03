@@ -5,57 +5,97 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 readme = "README.md"
 description = "Yet another Discord bot"
-authors = [ "adumbidiot <nathaniel.daniel23@outlook.com>" ]
+authors = ["adumbidiot <nathaniel.daniel23@outlook.com>"]
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 argh = "0.1.19"
-bewu-util = { git = "https://github.com/ThatAnnoyingKid/Bewu", version = "0.0.0", features = [ "async-timed-cache-cell", "async-timed-lru-cache", "async-mutex-map" ] }
+bewu-util = { git = "https://github.com/ThatAnnoyingKid/Bewu", version = "0.0.0", features = [
+  "async-timed-cache-cell",
+  "async-timed-lru-cache",
+  "async-mutex-map",
+] }
 bitflags = "2.13.2"
-camino = { version = "1.2.6", features = [ "serde1" ] }
-deviantart = { git = "https://github.com/adumbidiot/deviantart-rs", default-features = false, features = [ "rustls-tls" ] }
-iqdb = { path = "./lib/iqdb-rs", default-features = false, features = [ "rustls" ] }
-itoa = "1.0.18"
-jiff = "0.2.40"
+camino = { version = "1.2.6", features = ["serde1"] }
+deviantart = { git = "https://github.com/adumbidiot/deviantart-rs", default-features = false, features = [
+  "rustls-tls",
+] }
+iqdb = { path = "./lib/iqdb-rs", default-features = false, features = ["rustls"] }
+itoa = "1.0.19"
+jiff = "1.1.0"
 mimalloc = "0.1.52"
-nd-async-rusqlite = { version = "0.1.0", features = [ "bundled", "trace", "wal-pool", "fallible_uint" ] }
-nd-util = { git = "https://github.com/nathaniel-daniel/nd-util-rs", features = [ "download-to-path", "drop-remove-path", "arc-anyhow-error" ] }
-nekos = { path = "./lib/nekos-rs", default-features = false, features = [ "rustls" ] }
+nd-async-rusqlite = { version = "0.2.0", features = [
+  "bundled",
+  "blob",
+  "trace",
+  "wal-pool",
+  "fallible_uint",
+] }
+nd-util = { git = "https://github.com/nathaniel-daniel/nd-util-rs", features = [
+  "download-to-path",
+  "drop-remove-path",
+  "arc-anyhow-error",
+] }
+nekos = { path = "./lib/nekos-rs", default-features = false, features = ["rustls"] }
 poise = "0.7.1"
-pikadick-util = { path = "./lib/pikadick-util-rs", features = [ "async_lock_file", "request_map" ] }
+pikadick-util = { path = "./lib/pikadick-util-rs", features = ["async_lock_file", "request_map"] }
 pikadick-system-info = { path = "./lib/pikadick-system-info-rs" }
-quizizz = { path = "./lib/quizizz-rs", default-features = false, features = [ "rustls" ] }
-r6tracker = { path = "./lib/r6tracker-rs", default-features = false, features = [ "rustls" ] }
-rand = "0.10.3"
-regex = "1.13.1"
-rule34 = { path = "./lib/rule34-rs", default-features = false, features = [ "rustls" ] }
-# This is needed as nd-async-rusqlite lacks a "blob" feature.
-rusqlite = { version = "=0.40.2", features = [ "blob" ] }
-sauce-nao = { git = "https://github.com/adumbidiot/sauce-nao-rs", default-features = false, features = [ "rustls" ] }
-serde = { version = "1.0.229", features = [ "derive" ] }
-serenity = { version = "0.12.5", features = [ "client", "rustls_backend", "voice", "cache" ], default-features = false }
+quizizz = { path = "./lib/quizizz-rs", default-features = false, features = ["rustls"] }
+r6tracker = { path = "./lib/r6tracker-rs", default-features = false, features = ["rustls"] }
+rand = "0.10.4"
+regex = "1.13.2"
+rule34 = { path = "./lib/rule34-rs", default-features = false, features = ["rustls"] }
+sauce-nao = { git = "https://github.com/adumbidiot/sauce-nao-rs", default-features = false, features = [
+  "rustls",
+] }
+serde = { version = "1.0.229", features = ["derive"] }
+serenity = { version = "0.12.5", features = [
+  "client",
+  "rustls_backend",
+  "voice",
+  "cache",
+], default-features = false }
 serde_json = "1.0.154"
 # We want to match vello_cpu's version here.
-skrifa = "=0.44.0"
-songbird = { version = "0.6.1", features = [ "backend-mousiki" ] }
+skrifa = "=0.49.0"
+songbird = { version = "0.6.1", features = ["backend-mousiki"] }
 thiserror = "2.0.21"
 tic-tac-toe = { path = "lib/tic-tac-toe-rs" }
-tikwm = { git = "https://github.com/adumbidiot/tiktok-rs", default-features = false, features = [ "rustls" ] }
-tiny-skia = { version = "0.12.0", features = [ "std", "simd", "png-format" ], default-features = false }
-tokio = { version = "1.54.1", features = [ "rt-multi-thread", "signal", "sync", "time", "parking_lot" ] }
+tikwm = { git = "https://github.com/adumbidiot/tiktok-rs", default-features = false, features = [
+  "rustls",
+] }
+tiny-skia = { version = "0.12.0", features = [
+  "std",
+  "simd",
+  "png-format",
+], default-features = false }
+tokio = { version = "1.54.1", features = [
+  "rt-multi-thread",
+  "signal",
+  "sync",
+  "time",
+  "parking_lot",
+] }
 tokio-ffmpeg-cli = { path = "./lib/tokio-ffmpeg-cli-rs" }
 tokio-stream = "0.1.19"
-toml = "1.2.1"
+toml = "1.2.3"
 tracing = "0.1.44"
 tracing-appender = "0.2.5"
 tracing-log = "0.2.0"
-tracing-subscriber = { version = "0.3.23", features = [ "env-filter", "fmt" ] }
-ugg = { version = "0.0.0", features = [ "rustls" ], default-features = false, path = "lib/ugg-rs" }
-urban-dictionary = { path = "./lib/urban-dictionary-rs", default-features = false, features = [ "rustls" ] }
-url = "2.5.8"
-vello_cpu = { version = "0.3.0", features = [ "png", "std", "text", "u8_pipeline" ], default-features = false }
-xkcd = { path = "lib/xkcd-rs", default-features = false, features = [ "rustls" ] }
-yodaspeak = { path = "lib/yodaspeak-rs", default-features = false, features = [ "rustls" ] }
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+ugg = { version = "0.0.0", features = ["rustls"], default-features = false, path = "lib/ugg-rs" }
+urban-dictionary = { path = "./lib/urban-dictionary-rs", default-features = false, features = [
+  "rustls",
+] }
+url = "2.5.9"
+vello_cpu = { version = "0.4.0", features = [
+  "png",
+  "std",
+  "text",
+  "u8_pipeline",
+], default-features = false }
+xkcd = { path = "lib/xkcd-rs", default-features = false, features = ["rustls"] }
+yodaspeak = { path = "lib/yodaspeak-rs", default-features = false, features = ["rustls"] }
 zalgo = { git = "https://github.com/nathaniel-daniel/zalgo-rs", default-features = false }
 
 [features]
@@ -164,20 +204,16 @@ strip = false
 
 [workspace]
 resolver = "3"
-members = [ 
-    "lib/*"
-]
+members = ["lib/*"]
 
 [package.metadata.deb]
 name = "pikadick"
 depends = "ffmpeg"
 assets = [
-    [ "target/release/pikadick", "usr/bin/", "700" ],
-    [ "deb-config.toml", "etc/pikadick/config.toml", "600" ],
+  ["target/release/pikadick", "usr/bin/", "700"],
+  ["deb-config.toml", "etc/pikadick/config.toml", "600"],
 ]
-conf-files = [
-    "etc/pikadick/config.toml",
-]
+conf-files = ["etc/pikadick/config.toml"]
 maintainer-scripts = "debian/"
 
 [package.metadata.deb.systemd-units]
@@ -185,7 +221,4 @@ enable = true
 start = true
 
 [package.metadata.rpi-deploy]
-targets = [
-    "aarch64-unknown-linux-gnu",
-    "armv7-unknown-linux-gnueabihf",
-]
+targets = ["aarch64-unknown-linux-gnu", "armv7-unknown-linux-gnueabihf"]

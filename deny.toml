@@ -1,199 +1,179 @@
 [graph]
 targets = [
-    { triple = "x86_64-unknown-linux-gnu" },
-    { triple = "x86_64-unknown-linux-musl" },
-    { triple = "x86_64-apple-darwin" },
-    { triple = "x86_64-pc-windows-msvc" },
-    { triple = "armv7-unknown-linux-gnueabihf" },
-    { triple = "aarch64-unknown-linux-gnueabihf" },
+  { triple = "x86_64-unknown-linux-gnu" },
+  { triple = "x86_64-unknown-linux-musl" },
+  { triple = "x86_64-apple-darwin" },
+  { triple = "x86_64-pc-windows-msvc" },
+  { triple = "armv7-unknown-linux-gnueabihf" },
+  { triple = "aarch64-unknown-linux-gnueabihf" },
 ]
 
 [advisories]
-ignore = [    
-    # Blocked on songbird removing derivative
-    "RUSTSEC-2024-0388",
-    
-    # Blocked on serenity
-    "RUSTSEC-2026-0104",
-    "RUSTSEC-2026-0099",
-    "RUSTSEC-2026-0098",
-    "RUSTSEC-2026-0049",
-    
-    # Blocked on songbird
-    "RUSTSEC-2024-0384",
-    
-    # Blocked on serenity 13.
-    # Serenity devs claim this can be ignored.
-    # Joy.
-    "RUSTSEC-2026-0382",
-    
-    # Blocked on serenity 13.
-    # Joy.
-    "RUSTSEC-2026-0349",
-    "RUSTSEC-2026-0346",
-    
-    # Blocked on songbird updating ringbuf.
-    # Joy.
-    "RUSTSEC-2026-0293",
-    
-    # Blocked on davey updating openmls_rust_crypto.
-    # Joy.
-    "RUSTSEC-2026-0207",
-    "RUSTSEC-2026-0208",
-    "RUSTSEC-2026-0212",
-    
-    # Blocked on davey updating p256.
-    # Joy.
-    "RUSTSEC-2026-0387",
-    
-    # Blocked on davey updating openmls
-    # Joy.
-    "RUSTSEC-2026-0441",
-    
+ignore = [
+  # Blocked on serenity
+  "RUSTSEC-2026-0104",
+  "RUSTSEC-2026-0099",
+  "RUSTSEC-2026-0098",
+  "RUSTSEC-2026-0049",
+
+  # Blocked on serenity 13.
+  # Serenity devs claim this can be ignored.
+  # Joy.
+  "RUSTSEC-2026-0382",
+
+  # Blocked on serenity 13.
+  # Joy.
+  "RUSTSEC-2026-0349",
+  "RUSTSEC-2026-0346",
+
+  # Blocked on songbird updating ringbuf.
+  # Joy.
+  "RUSTSEC-2026-0293",
+
+  # Blocked on davey updating openmls_rust_crypto.
+  # Joy.
+  "RUSTSEC-2026-0207",
+  "RUSTSEC-2026-0208",
+  "RUSTSEC-2026-0212",
+
+  # Blocked on davey updating p256.
+  # Joy.
+  "RUSTSEC-2026-0387",
+
+  # Blocked on openmls_basic_credential updating ed25519-dalek.
+  # Joy.
+  "RUSTSEC-2026-0620",
 ]
 
 [licenses]
 confidence-threshold = 0.93
 private = { ignore = true }
 allow = [
-    "Apache-2.0",
-    "BSD-2-Clause",
-    "BSD-3-Clause",
-    "CDLA-Permissive-2.0",
-    "ISC",
-    "MIT",
-    "MPL-2.0",
-    # "OpenSSL",
-    "Unicode-3.0",
-    "Unlicense",
-    "Zlib",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "CDLA-Permissive-2.0",
+  "ISC",
+  "MIT",
+  "MPL-2.0",
+  # "OpenSSL",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib",
 ]
-exceptions = [
-    { name = "ring", allow = [ "MIT", "ISC", "OpenSSL" ] },
-]
+exceptions = [{ name = "ring", allow = ["MIT", "ISC", "OpenSSL"] }]
 
 [[licenses.clarify]]
 name = "ring"
 expression = "MIT AND ISC AND OpenSSL"
-license-files = [
-    { path = "LICENSE", hash = 0xbd0eed23 },
-]
+license-files = [{ path = "LICENSE", hash = 0xbd0eed23 }]
 
 [[licenses.clarify]]
 name = "webpki"
 expression = "ISC"
-license-files = [
-    { path = "LICENSE", hash = 0x001c7e6c },
-]
+license-files = [{ path = "LICENSE", hash = 0x001c7e6c }]
 
 [[licenses.clarify]]
 name = "rustls-webpki"
 expression = "ISC"
-license-files = [
-    { path = "LICENSE", hash = 0x001c7e6c },
-]
+license-files = [{ path = "LICENSE", hash = 0x001c7e6c }]
 
 [[licenses.clarify]]
 name = "encoding_rs"
 expression = "(Apache-2.0 OR MIT) AND BSD-3-Clause"
-license-files = [
-    { path = "COPYRIGHT", hash = 0x39f8ad31 }
-]
+license-files = [{ path = "COPYRIGHT", hash = 0x39f8ad31 }]
 
 [bans]
 multiple-versions = "warn"
 highlight = "all"
 skip = [
-    # { name = "windows-sys", version = "0" },
-    
-    # Blocked on ecosystem moving to syn 2
-    { name = "syn", version = "1.0.109" },
-    
-    # Blocked on ecosystem moving to bitflags 2
-    { name = "bitflags", version = "1.3.2" },
-    
-    { name = "windows-sys", version = "0.52.0" }, 
-    { name = "webpki-roots", version = "0.26.11" },
-    { name = "tokio-rustls", version = "0.25.0" },
-    { name = "thiserror-impl", version = "1.0.69" },
-    { name = "thiserror", version = "1.0.69" },
-    { name = "socket2", version = "0.5.10" },
-    { name = "rustls-webpki", version = "0.102.8" },
-    { name = "rustls", version = "0.22.4" },
-    { name = "hashbrown", version = "0.14.5" },
-    { name = "getrandom", version = "0.2.16" },
-    { name = "derive_more", version = "0.99.20" },
-    { name = "rand_core", version = "0.6.4" },
-    { name = "rand_chacha", version = "0.3.1" },
-    { name = "rand", version = "0.8.5" },
-    { name = "tokio-tungstenite", version = "0.21.0" },
-    { name = "tungstenite", version = "0.21.0" },
-    { name = "dashmap", version = "5.5.3" },
-    { name = "strsim", version = "0.9.3" },
-    { name = "darling_macro", version = "0.10.2" },
-    { name = "darling_core", version = "0.10.2" },
-    { name = "darling", version = "0.10.2" },
-    { name = "rand_core", version = "0.9.5" },
-    { name = "reqwest", version = "0.12.28" },
-    { name = "rand", version = "0.9.2" },
-    { name = "getrandom", version = "0.3.4" },
-    { name = "cpufeatures", version = "0.2.17" },
-    { name = "chacha20", version = "0.9.1" },
-    { name = "parking_lot_core", version = "0.8.6" },
-    { name = "parking_lot", version = "0.11.2" },
-    { name = "syn", version = "2.0.119" },
-    { name = "parking_lot_core", version = "0.9.12" },
-    { name = "parking_lot", version = "0.12.5" },
-    { name = "miniz_oxide", version = "0.8.9" },
-    { name = "base64", version = "0.22.1" },
-    { name = "core-foundation", version = "0.9.4" },
+  { name = "windows-sys", version = "0" },
+  { name = "windows-link", version = "0" },
+
+  # Blocked on ecosystem moving to syn 2
+  { name = "syn", version = "1.0.109" },
+
+  # Blocked on ecosystem moving to bitflags 2
+  { name = "bitflags", version = "1.3.2" },
+
+  { name = "windows-sys", version = "0.52.0" },
+  { name = "webpki-roots", version = "0.26.11" },
+  { name = "tokio-rustls", version = "0.25.0" },
+  { name = "thiserror-impl", version = "1.0.69" },
+  { name = "thiserror", version = "1.0.69" },
+  { name = "socket2", version = "0.5.10" },
+  { name = "rustls-webpki", version = "0.102.8" },
+  { name = "rustls", version = "0.22.4" },
+  { name = "hashbrown", version = "0.14.5" },
+  { name = "getrandom", version = "0.2.16" },
+  { name = "derive_more", version = "0.99.20" },
+  { name = "rand_core", version = "0.6.4" },
+  { name = "rand_chacha", version = "0.3.1" },
+  { name = "rand", version = "0.8.5" },
+  { name = "tokio-tungstenite", version = "0.21.0" },
+  { name = "tungstenite", version = "0.21.0" },
+  { name = "dashmap", version = "5.5.3" },
+  { name = "strsim", version = "0.9.3" },
+  { name = "darling_macro", version = "0.10.2" },
+  { name = "darling_core", version = "0.10.2" },
+  { name = "darling", version = "0.10.2" },
+  { name = "rand_core", version = "0.9.5" },
+  { name = "reqwest", version = "0.12.28" },
+  { name = "rand", version = "0.9.2" },
+  { name = "getrandom", version = "0.3.4" },
+  { name = "cpufeatures", version = "0.2.17" },
+  { name = "chacha20", version = "0.9.1" },
+  { name = "parking_lot_core", version = "0.8.6" },
+  { name = "parking_lot", version = "0.11.2" },
+  { name = "syn", version = "2.0.119" },
+  { name = "parking_lot_core", version = "0.9.12" },
+  { name = "parking_lot", version = "0.12.5" },
+  { name = "miniz_oxide", version = "0.8.9" },
+  { name = "base64", version = "0.22.1" },
+  { name = "core-foundation", version = "0.9.4" },
 ]
 
 # Mostly soundness denies since the advisory lacks a section for soundess bugs
-deny = [    
-    # This is basically Rust written like C.
-    { name = "sled", version = "*" },
-    
-    # The general idea seems unsound, and the current version does contain UB.
-    # https://github.com/Kimundi/owning-ref-rs/issues/71
-    { name = "owning_ref", version = "*" },
-    
-    # It's a crate only intended for testing; people insist on using it for some reason.
-    # https://crates.io/crates/markup5ever_rcdom/0.1.0
-    { name = "markup5ever_rcdom", version = "0.1.0" },
-    
-    # https://github.com/RustSec/advisory-db/issues/826
-    { name = "totally-safe-transmute", version = "*" },
-    
-    # https://github.com/RustSec/advisory-db/issues/743
-    { name = "fast-floats", version = "*" },
-    
-    # https://github.com/RustSec/advisory-db/issues/913
-    { name = "hexchat", version = ">=0.3.0" },
-    
-    # https://github.com/RustSec/advisory-db/issues/613
-    { name = "out-reference", version = "*" },
-    
-    # https://github.com/rustsec/advisory-db/issues/1175
-    { name = "futures-intrusive", version = "*" },
-    
-    # https://github.com/rustsec/advisory-db/issues/1173
-    { name = "prettytables-rs", version = "*" },
-    
-    # Makes cross-comp a pain. 
-    # This is commented out as cargo-deny does not seem to pick it up as disabled through features
-    # { name = "openssl", version = "*" },
+deny = [
+  # This is basically Rust written like C.
+  { name = "sled", version = "*" },
+
+  # The general idea seems unsound, and the current version does contain UB.
+  # https://github.com/Kimundi/owning-ref-rs/issues/71
+  { name = "owning_ref", version = "*" },
+
+  # It's a crate only intended for testing; people insist on using it for some reason.
+  # https://crates.io/crates/markup5ever_rcdom/0.1.0
+  { name = "markup5ever_rcdom", version = "0.1.0" },
+
+  # https://github.com/RustSec/advisory-db/issues/826
+  { name = "totally-safe-transmute", version = "*" },
+
+  # https://github.com/RustSec/advisory-db/issues/743
+  { name = "fast-floats", version = "*" },
+
+  # https://github.com/RustSec/advisory-db/issues/913
+  { name = "hexchat", version = ">=0.3.0" },
+
+  # https://github.com/RustSec/advisory-db/issues/613
+  { name = "out-reference", version = "*" },
+
+  # https://github.com/rustsec/advisory-db/issues/1175
+  { name = "futures-intrusive", version = "*" },
+
+  # https://github.com/rustsec/advisory-db/issues/1173
+  { name = "prettytables-rs", version = "*" },
+
+  # Makes cross-comp a pain.
+  # This is commented out as cargo-deny does not seem to pick it up as disabled through features
+  # { name = "openssl", version = "*" },
 ]
 
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-registry = [ "https://github.com/rust-lang/crates.io-index" ]
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = []
 
 [sources.allow-org]
-github = [
-    "adumbidiot",
-    "nathaniel-daniel",
-    "ThatAnnoyingKid",
-]
+github = ["adumbidiot", "nathaniel-daniel", "ThatAnnoyingKid"]

@@ -1,53 +1,34 @@
 [package]
 name = "open-graph"
 version = "0.0.0"
-authors = [ "adumbidiot <nathaniel.daniel23@outlook.com>" ]
+authors = ["adumbidiot <nathaniel.daniel23@outlook.com>"]
 edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [[bin]]
 name = "open-graph"
 path = "src/main.rs"
-required-features = [ "cli" ]
+required-features = ["cli"]
 
 [dependencies]
 scraper = { version = "0.29.0", default-features = false }
 thiserror = "2.0.21"
-url = "2.5.8"
+url = "2.5.9"
 
 # Optional
-anyhow = { version = "1.0.104", optional = true }
+anyhow = { version = "1.0.105", optional = true }
 argh = { version = "0.1.19", optional = true }
 reqwest = { version = "0.13.5", default-features = false, optional = true }
 tokio = { version = "1.54.1", optional = true }
 
 [features]
 default = []
-client = [
-    "reqwest",
-    "tokio",
-    "tokio/rt",
-]
+client = ["reqwest", "tokio", "tokio/rt"]
 
-client-default-tls = [
-    "client",
-    "reqwest/default-tls"
-]
+client-default-tls = ["client", "reqwest/default-tls"]
 
-client-native-tls = [
-    "client",
-    "reqwest/native-tls"
-]
+client-native-tls = ["client", "reqwest/native-tls"]
 
-client-rustls = [
-    "client",
-    "reqwest/rustls"
-]
+client-rustls = ["client", "reqwest/rustls"]
 
-cli = [ 
-    "anyhow",
-    "argh",
-    "client",
-    "tokio/rt-multi-thread",
-    "tokio/fs",
-]
+cli = ["anyhow", "argh", "client", "tokio/rt-multi-thread", "tokio/fs"]
