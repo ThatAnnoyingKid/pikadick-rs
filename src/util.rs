@@ -58,6 +58,7 @@ where
 }
 
 /// Try to create a dir.
+#[cfg_attr(not(feature = "chat"), expect(unused))]
 pub fn try_create_dir_blocking<P>(path: P) -> std::io::Result<bool>
 where
     P: AsRef<Path>,

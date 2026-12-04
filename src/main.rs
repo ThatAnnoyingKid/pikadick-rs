@@ -277,6 +277,7 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
 
     let framework_options = poise::FrameworkOptions {
         commands: vec![
+            #[cfg(feature = "chat")]
             self::commands::chat(),
             self::commands::deviantart(),
             self::commands::iqdb(),
@@ -568,6 +569,7 @@ fn main() -> anyhow::Result<()> {
     }
 
     // Don't want this print to console directly.
+    #[cfg(feature = "chat")]
     nd_litert_lm::set_min_log_level(nd_litert_lm::LogSeverity::Silent)?;
 
     let setup_data = setup(cli_options)?;
