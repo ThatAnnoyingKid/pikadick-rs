@@ -1,3 +1,5 @@
+#[cfg(feature = "chat")]
+pub mod chat;
 pub mod deviantart;
 pub mod iqdb;
 pub mod latency;
@@ -20,6 +22,8 @@ pub mod xkcd;
 pub mod yodaspeak;
 pub mod zalgo;
 
+#[cfg(feature = "chat")]
+pub use self::chat::chat;
 pub use self::{
     deviantart::deviantart,
     iqdb::iqdb,

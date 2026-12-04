@@ -56,3 +56,16 @@ where
         Err(error) => Err(error),
     }
 }
+
+/// Try to create a dir.
+#[cfg_attr(not(feature = "chat"), expect(unused))]
+pub fn try_create_dir_blocking<P>(path: P) -> std::io::Result<bool>
+where
+    P: AsRef<Path>,
+{
+    match std::fs::create_dir(path.as_ref()) {
+        Ok(()) => Ok(true),
+        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => Ok(false),
+        Err(error) => Err(error),
+    }
+}

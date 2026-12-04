@@ -38,6 +38,7 @@ mod database;
 mod logger;
 mod poise_data;
 mod setup;
+mod task;
 mod util;
 
 use crate::{
@@ -276,6 +277,8 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
 
     let framework_options = poise::FrameworkOptions {
         commands: vec![
+            #[cfg(feature = "chat")]
+            self::commands::chat(),
             self::commands::deviantart(),
             self::commands::iqdb(),
             self::commands::latency(),
@@ -564,6 +567,10 @@ fn main() -> anyhow::Result<()> {
         nd_async_rusqlite::rusqlite::trace::config_log(Some(rusqlite_log_handler))
             .context("Failed to install sqlite log handler")?;
     }
+
+    // Don't want this print to console directly.
+    #[cfg(feature = "chat")]
+    nd_litert_lm::set_min_log_level(nd_litert_lm::LogSeverity::Silent)?;
 
     let setup_data = setup(cli_options)?;
     real_main(setup_data)?;

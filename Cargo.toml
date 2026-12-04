@@ -31,6 +31,7 @@ nd-async-rusqlite = { version = "0.2.0", features = [
   "wal-pool",
   "fallible_uint",
 ] }
+nd-litert-lm = { git = "https://github.com/nathaniel-daniel/nd-litert-lm-rs", optional = true }
 nd-util = { git = "https://github.com/nathaniel-daniel/nd-util-rs", features = [
   "download-to-path",
   "drop-remove-path",
@@ -44,6 +45,7 @@ quizizz = { path = "./lib/quizizz-rs", default-features = false, features = ["ru
 r6tracker = { path = "./lib/r6tracker-rs", default-features = false, features = ["rustls"] }
 rand = "0.10.4"
 regex = "1.13.2"
+reqwest = { version = "0.13.5", default-features = false }
 rule34 = { path = "./lib/rule34-rs", default-features = false, features = ["rustls"] }
 sauce-nao = { git = "https://github.com/adumbidiot/sauce-nao-rs", default-features = false, features = [
   "rustls",
@@ -99,6 +101,9 @@ yodaspeak = { path = "lib/yodaspeak-rs", default-features = false, features = ["
 zalgo = { git = "https://github.com/nathaniel-daniel/zalgo-rs", default-features = false }
 
 [features]
+default = []
+chat = ["nd-litert-lm"]
+debian = []
 
 [lints.rust]
 # Warn
@@ -212,6 +217,7 @@ depends = "ffmpeg"
 assets = [
   ["target/release/pikadick", "usr/bin/", "700"],
   ["deb-config.toml", "etc/pikadick/config.toml", "600"],
+  #  ["target/release/liblitert-lm.so", "/usr/lib/pikadick/liblitert-lm.so", "700"],
 ]
 conf-files = ["etc/pikadick/config.toml"]
 maintainer-scripts = "debian/"
