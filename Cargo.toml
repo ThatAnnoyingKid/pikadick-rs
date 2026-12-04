@@ -102,7 +102,7 @@ zalgo = { git = "https://github.com/nathaniel-daniel/zalgo-rs", default-features
 
 [features]
 default = []
-chat = [ "nd-litert-lm" ]
+chat = ["nd-litert-lm"]
 debian = []
 
 [lints.rust]
