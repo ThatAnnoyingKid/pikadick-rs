@@ -14,6 +14,7 @@ use crate::{
         tiktok_embed::TikTokData,
         urban::UrbanClient,
     },
+    task::ChatTask,
     util::EncoderTask,
 };
 use anyhow::Context;
@@ -23,6 +24,7 @@ use tracing::error;
 #[derive(Debug)]
 pub struct PoiseData {
     pub config: Arc<Config>,
+    pub chat_task: ChatTask,
     pub database: Database,
     pub deviantart_client: DeviantartClient,
     pub encoder_task: EncoderTask,
@@ -44,6 +46,7 @@ impl PoiseData {
     pub async fn new(config: Arc<Config>, database: Database) -> anyhow::Result<Self> {
         let cache_dir = config.cache_dir();
 
+        let chat_task = ChatTask::new(cache_dir.clone())?;
         let deviantart_client = DeviantartClient::new(&config, database.clone())
             .await
             .context("Failed to create deviantart client")?;
@@ -64,6 +67,7 @@ impl PoiseData {
 
         Ok(Self {
             config,
+            chat_task,
             database,
             deviantart_client,
             encoder_task,
@@ -87,6 +91,15 @@ impl PoiseData {
     /// Errors are logged to the console,
     /// but not returned to the user as it is assumed that they don't matter in the middle of a shutdown.
     pub async fn shutdown(&self) {
+        if let Err(error) = self
+            .chat_task
+            .shutdown()
+            .await
+            .context("Failed to shutdown chat task")
+        {
+            error!("{error:?}");
+        }
+
         if let Err(error) = self
             .encoder_task
             .shutdown()

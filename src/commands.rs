@@ -1,3 +1,4 @@
+pub mod chat;
 pub mod deviantart;
 pub mod iqdb;
 pub mod latency;
@@ -21,6 +22,7 @@ pub mod yodaspeak;
 pub mod zalgo;
 
 pub use self::{
+    chat::chat,
     deviantart::deviantart,
     iqdb::iqdb,
     latency::latency,
