@@ -101,6 +101,8 @@ yodaspeak = { path = "lib/yodaspeak-rs", default-features = false, features = ["
 zalgo = { git = "https://github.com/nathaniel-daniel/zalgo-rs", default-features = false }
 
 [features]
+default = []
+debian = []
 
 [lints.rust]
 # Warn
@@ -214,6 +216,7 @@ depends = "ffmpeg"
 assets = [
   ["target/release/pikadick", "usr/bin/", "700"],
   ["deb-config.toml", "etc/pikadick/config.toml", "600"],
+  ["target/release/liblitert-lm.so", "/usr/lib/pikadick/liblitert-lm.so", "700"],
 ]
 conf-files = ["etc/pikadick/config.toml"]
 maintainer-scripts = "debian/"
