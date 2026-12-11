@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS tic_tac_toe_scores (
 CREATE TABLE IF NOT EXISTS tiktok_embed_guild_settings (
     guild_id INTEGER NOT NULL PRIMARY KEY UNIQUE,
     
-    -- flags for tiktok embed settings
+    -- Flags for tiktok embed settings
     --
     -- bit | name         | Description
     -- 0   | enabled?     | Whether the bot should try to embed links
@@ -69,3 +69,13 @@ CREATE TABLE IF NOT EXISTS rule34_query_stat (
     queries_since_last_fetch INTEGER NOT NULL,
     last_fetched INTEGER NOT NULL
 ) STRICT;
+
+/*
+CREATE TABLE IF NOT EXISTS ugg_lol_match (
+
+) STRICT;
+
+CREATE TABLE IF NOT EXISTS ugg_lol_match_player_stat (
+
+) STRICT;
+*/
