@@ -434,7 +434,7 @@ fn setup(cli_options: CliOptions) -> anyhow::Result<SetupData> {
         .build()
         .context("Failed to start tokio runtime")?;
 
-    let config = setup::load_config(&cli_options.config)
+    let config = crate::setup::load_config(&cli_options.config)
         .map(Arc::new)
         .context("Failed to load config")?;
 
