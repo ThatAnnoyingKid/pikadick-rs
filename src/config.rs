@@ -22,6 +22,10 @@ pub struct Config {
     #[serde(rename = "application-id")]
     pub application_id: u64,
 
+    /// Owner ids
+    #[serde(default)]
+    pub owners: Vec<u64>,
+
     /// Status config
     pub status: Option<StatusConfig>,
 

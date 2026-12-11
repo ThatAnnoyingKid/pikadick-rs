@@ -275,6 +275,7 @@ async fn set_status(ctx: &FrameworkContext<'_, PoiseData, PoiseError>) -> anyhow
 async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
     let config = poise_data.config.clone();
 
+    let owners = config.owners.iter().copied().map(UserId::new).collect();
     let framework_options = poise::FrameworkOptions {
         commands: vec![
             #[cfg(feature = "chat")]
@@ -301,6 +302,7 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
             self::commands::yodaspeak(),
             self::commands::zalgo(),
         ],
+        owners,
         on_error: |error| {
             (async move {
                 match error {

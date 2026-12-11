@@ -1,6 +1,6 @@
 token = "[BOT_TOKEN]"
 application-id = [APPLICATION_ID]
-prefix = "[PREFIX]" # EX: ~, p!, !
+owners = [] # Owner user ids
 data-dir = "[PATH_TO_DATA]" # EX: ./data
 test-guild = "[TEST_GUILD_ID]"
 
