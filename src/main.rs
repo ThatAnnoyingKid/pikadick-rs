@@ -291,6 +291,7 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
             self::commands::r6tracker(),
             self::commands::rule34(),
             self::commands::sauce_nao(),
+            self::commands::shell(),
             self::commands::stop(),
             self::commands::system(),
             self::commands::tic_tac_toe(),

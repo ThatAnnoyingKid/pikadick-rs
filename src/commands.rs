@@ -21,6 +21,7 @@ pub mod vaporwave;
 pub mod xkcd;
 pub mod yodaspeak;
 pub mod zalgo;
+pub mod shell;
 
 #[cfg(feature = "chat")]
 pub use self::chat::chat;
@@ -46,4 +47,5 @@ pub use self::{
     xkcd::xkcd,
     yodaspeak::yodaspeak,
     zalgo::zalgo,
+    shell::shell,
 };
