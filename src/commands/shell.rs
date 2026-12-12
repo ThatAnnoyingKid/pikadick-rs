@@ -187,6 +187,7 @@ pub async fn shell(ctx: PoiseContext<'_>, ephemeral: Option<bool>) -> Result<(),
             }
         });
     }
+    drop(interface_tx);
 
     let mut content_char_count = content.chars().count();
     let now = Instant::now();
