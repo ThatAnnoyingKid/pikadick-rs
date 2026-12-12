@@ -49,7 +49,6 @@ struct ShellModal {
 
 fn spawn_command(command: &str) -> anyhow::Result<(Child, PipeReader)> {
     let (pipe_reader, pipe_writer) = std::io::pipe()?;
-
     let child = if cfg!(target_os = "windows") {
         Command::new("powershell")
             .args(["-NoProfile", "-NonInteractive", "-Command", command])
@@ -89,7 +88,8 @@ async fn update_response(ctx: PoiseContext<'_>, reply_handle: &ReplyHandle<'_>, 
     description_localized("en-US", "Run a shell command."),
     owners_only
 )]
-pub async fn shell(ctx: PoiseContext<'_>) -> Result<(), PoiseError> {
+pub async fn shell(ctx: PoiseContext<'_>, public: Option<bool>) -> Result<(), PoiseError> {
+    let ephemeral = !public.unwrap_or(false);
     let shell_modal = match ShellModal::execute(ctx).await? {
         Some(data) => data,
         None => return Ok(()),
@@ -99,7 +99,7 @@ pub async fn shell(ctx: PoiseContext<'_>) -> Result<(), PoiseError> {
 
     let create_reply = poise::reply::CreateReply::new()
         .content("-# Working...")
-        .ephemeral(true);
+        .ephemeral(ephemeral);
     let mut reply_handle = ctx.send(create_reply).await?;
 
     let spawn_result = spawn_command(shell_modal.command.as_str());
@@ -184,8 +184,8 @@ pub async fn shell(ctx: PoiseContext<'_>) -> Result<(), PoiseError> {
                             content = format!("{command_display} (Continued)");
                             content_char_count = content.chars().count();
                             let create_reply = poise::reply::CreateReply::new()
-                                .content(&content)
-                                .ephemeral(true);
+                                .content(format!("```\n{content}\n```"))
+                                .ephemeral(ephemeral);
                             reply_handle = ctx.send(create_reply).await?;
                         }
 
