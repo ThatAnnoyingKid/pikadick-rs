@@ -156,7 +156,7 @@ pub async fn shell(ctx: PoiseContext<'_>) -> Result<(), PoiseError> {
                 .blocking_send(InterfaceMessage::WriteLine("\n".to_string()))
                 .is_ok();
             let _ = interface_tx
-                .blocking_send(InterfaceMessage::WriteLine(format!("{message}")))
+                .blocking_send(InterfaceMessage::WriteLine(message))
                 .is_ok();
         });
     }
