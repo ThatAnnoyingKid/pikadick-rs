@@ -72,7 +72,7 @@ fn spawn_command(command: &str) -> anyhow::Result<(Child, PipeReader)> {
 }
 
 async fn update_response(ctx: PoiseContext<'_>, reply_handle: &ReplyHandle<'_>, content: &str) {
-    let message_content = format!("```\n{content}\n```");
+    let message_content = make_code_block(content);
     let create_reply = CreateReply::new().content(&message_content);
     if let Err(error) = reply_handle
         .edit(poise::Context::Application(ctx), create_reply)
@@ -83,26 +83,34 @@ async fn update_response(ctx: PoiseContext<'_>, reply_handle: &ReplyHandle<'_>, 
     }
 }
 
+fn make_code_block(content: &str) -> String {
+    format!("```\n{content}\n```")
+}
+
 #[poise::command(
     slash_command,
     description_localized("en-US", "Run a shell command."),
     owners_only
 )]
-pub async fn shell(ctx: PoiseContext<'_>, public: Option<bool>) -> Result<(), PoiseError> {
-    let ephemeral = !public.unwrap_or(false);
+pub async fn shell(ctx: PoiseContext<'_>, ephemeral: Option<bool>) -> Result<(), PoiseError> {
+    let ephemeral = ephemeral.unwrap_or(true);
     let shell_modal = match ShellModal::execute(ctx).await? {
         Some(data) => data,
         None => return Ok(()),
     };
+    let command = shell_modal.command;
 
-    info!("Running \"{}\"", shell_modal.command);
+    let formatted_command = command.replace("\n", " ");
+    info!("Running \"{formatted_command}\"");
+
+    let mut content = format!("$ {formatted_command}").clone();
 
     let create_reply = poise::reply::CreateReply::new()
-        .content("-# Working...")
+        .content(make_code_block(&content))
         .ephemeral(ephemeral);
     let mut reply_handle = ctx.send(create_reply).await?;
 
-    let spawn_result = spawn_command(shell_modal.command.as_str());
+    let spawn_result = spawn_command(command.as_str());
 
     let (mut child, pipe_reader) = match spawn_result {
         Ok(data) => data,
@@ -116,7 +124,47 @@ pub async fn shell(ctx: PoiseContext<'_>, public: Option<bool>) -> Result<(), Po
 
     {
         let interface_tx = interface_tx.clone();
-        let handle = tokio::runtime::Handle::current();
+        tokio::spawn(async move {
+            let wait = tokio::time::timeout(Duration::from_secs(60), child.wait());
+            let status = match wait.await {
+                Ok(Ok(status)) => status,
+                Ok(Err(error)) => {
+                    let _ = child.kill().await.is_ok();
+                    warn!("Failed to wait: {error:?}");
+                    return;
+                }
+                Err(_error) => {
+                    let _ = child.kill().await.is_ok();
+                    let _ = interface_tx
+                        .send(InterfaceMessage::WriteLine("\n".to_string()))
+                        .await
+                        .is_ok();
+                    let _ = interface_tx
+                        .send(InterfaceMessage::WriteLine(
+                            "Command timed out after 60 seconds".to_string(),
+                        ))
+                        .await
+                        .is_ok();
+                    return;
+                }
+            };
+
+            let message = match status.code() {
+                Some(code) => format!("Command exited with code {code:?}"),
+                None => "Command exited without an exit code".to_string(),
+            };
+            let _ = interface_tx
+                .send(InterfaceMessage::WriteLine("\n".to_string()))
+                .await
+                .is_ok();
+            let _ = interface_tx
+                .send(InterfaceMessage::WriteLine(message))
+                .await
+                .is_ok();
+        });
+    }
+    {
+        let interface_tx = interface_tx.clone();
         tokio::task::spawn_blocking(move || {
             let mut reader = BufReader::new(pipe_reader);
 
@@ -137,32 +185,9 @@ pub async fn shell(ctx: PoiseContext<'_>, public: Option<bool>) -> Result<(), Po
                     .blocking_send(InterfaceMessage::WriteLine(line))
                     .is_ok();
             }
-
-            let wait = child.wait();
-            let status = match handle.block_on(wait).context("Failed to wait") {
-                Ok(status) => status,
-                Err(error) => {
-                    let _ = child.start_kill().is_ok();
-                    warn!("Error: {error:?}");
-                    return;
-                }
-            };
-
-            let message = match status.code() {
-                Some(code) => format!("Command exited with code {code:?}"),
-                None => "Command exited without an exit code".to_string(),
-            };
-            let _ = interface_tx
-                .blocking_send(InterfaceMessage::WriteLine("\n".to_string()))
-                .is_ok();
-            let _ = interface_tx
-                .blocking_send(InterfaceMessage::WriteLine(message))
-                .is_ok();
         });
     }
 
-    let command_display = format!("$ {}", shell_modal.command.replace("\n", " "));
-    let mut content = command_display.clone();
     let mut content_char_count = content.chars().count();
     let now = Instant::now();
     let period = Duration::from_millis(500);
@@ -181,7 +206,7 @@ pub async fn shell(ctx: PoiseContext<'_>, public: Option<bool>) -> Result<(), Po
                         if content_char_count + new_char_count > 1_900 {
                             update_response(ctx, &reply_handle, &content).await;
 
-                            content = format!("{command_display} (Continued)");
+                            content = format!("$ {formatted_command} (Continued)");
                             content_char_count = content.chars().count();
                             let create_reply = poise::reply::CreateReply::new()
                                 .content(format!("```\n{content}\n```"))
