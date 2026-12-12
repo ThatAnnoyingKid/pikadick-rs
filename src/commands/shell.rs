@@ -126,33 +126,20 @@ pub async fn shell(ctx: PoiseContext<'_>, ephemeral: Option<bool>) -> Result<(),
     {
         let interface_tx = interface_tx.clone();
         tokio::spawn(async move {
-            let wait = tokio::time::timeout(Duration::from_secs(60), child.wait());
-            let status = match wait.await {
-                Ok(Ok(status)) => status,
+            let message = match tokio::time::timeout(Duration::from_secs(60), child.wait()).await {
+                Ok(Ok(status)) => match status.code() {
+                    Some(code) => format!("Command exited with code {code}"),
+                    None => "Command exited without an exit code".to_string(),
+                },
                 Ok(Err(error)) => {
-                    let _ = child.kill().await.is_ok();
                     warn!("Failed to wait: {error:?}");
-                    return;
-                }
-                Err(_error) => {
                     let _ = child.kill().await.is_ok();
-                    let _ = interface_tx
-                        .send(InterfaceMessage::WriteLine("\n".to_string()))
-                        .await
-                        .is_ok();
-                    let _ = interface_tx
-                        .send(InterfaceMessage::WriteLine(
-                            "Command timed out after 60 seconds".to_string(),
-                        ))
-                        .await
-                        .is_ok();
-                    return;
+                    format!("Failed to wait for command: {error}")
                 }
-            };
-
-            let message = match status.code() {
-                Some(code) => format!("Command exited with code {code:?}"),
-                None => "Command exited without an exit code".to_string(),
+                Err(_) => {
+                    let _ = child.kill().await.is_ok();
+                    "Command timed out after 60 seconds".to_string()
+                }
             };
 
             let _ = reader_done_rx.await.is_ok();
