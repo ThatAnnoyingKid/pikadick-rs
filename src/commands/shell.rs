@@ -122,6 +122,7 @@ pub async fn shell(ctx: PoiseContext<'_>, ephemeral: Option<bool>) -> Result<(),
 
     let (interface_tx, mut interface_rx) = tokio::sync::mpsc::channel(10);
 
+    let (reader_done_tx, reader_done_rx) = tokio::sync::oneshot::channel();
     {
         let interface_tx = interface_tx.clone();
         tokio::spawn(async move {
@@ -153,6 +154,8 @@ pub async fn shell(ctx: PoiseContext<'_>, ephemeral: Option<bool>) -> Result<(),
                 Some(code) => format!("Command exited with code {code:?}"),
                 None => "Command exited without an exit code".to_string(),
             };
+
+            let _ = reader_done_rx.await.is_ok();
             let _ = interface_tx
                 .send(InterfaceMessage::WriteLine("\n".to_string()))
                 .await
@@ -185,6 +188,8 @@ pub async fn shell(ctx: PoiseContext<'_>, ephemeral: Option<bool>) -> Result<(),
                     .blocking_send(InterfaceMessage::WriteLine(line))
                     .is_ok();
             }
+
+            let _ = reader_done_tx.send(()).is_ok();
         });
     }
     drop(interface_tx);
