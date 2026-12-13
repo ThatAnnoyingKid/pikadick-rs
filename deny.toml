@@ -52,7 +52,7 @@ allow = [
   "Apache-2.0",
   "BSD-2-Clause",
   "BSD-3-Clause",
-  # "bzip2-1.0.6",
+  "bzip2-1.0.6",
   "CC0-1.0",
   "CDLA-Permissive-2.0",
   "ISC",
@@ -90,6 +90,7 @@ license-files = [{ path = "COPYRIGHT", hash = 0x39f8ad31 }]
 multiple-versions = "warn"
 highlight = "all"
 skip = [
+  # These update frequently and it takes some time for the ecosystem to catch up.
   { name = "windows-sys", version = "0" },
   { name = "windows-link", version = "0" },
   { name = "windows-strings", version = "0" },
@@ -135,6 +136,17 @@ skip = [
   { name = "parking_lot", version = "0.12.5" },
   { name = "miniz_oxide", version = "0.8.9" },
   { name = "base64", version = "0.22.1" },
+  { name = "aes", version = "0.8.4" },
+  { name = "block-buffer", version = "0.10.4" },
+  { name = "cipher", version = "0.4.4" },
+  { name = "const-oid", version = "0.9.6" },
+  { name = "crypto-common", version = "0.1.7" },
+  { name = "digest", version = "0.10.7" },
+  { name = "hmac", version = "0.12.1" },
+  { name = "inout", version = "0.1.4" },
+  { name = "pbkdf2", version = "0.12.2" },
+  { name = "sha1", version = "0.10.7" },
+  { name = "sha2", version = "0.10.9" },
 ]
 
 # Mostly soundness denies since the advisory lacks a section for soundess bugs
