@@ -45,7 +45,7 @@ async fn run_command(command: &str) -> anyhow::Result<String> {
     });
 
     let command_status_future =
-        tokio::time::timeout(Duration::from_mins(2), command_status_future).await;
+        tokio::time::timeout(Duration::from_mins(5), command_status_future).await;
     let command_status = match command_status_future {
         Ok(Ok(status)) => status,
         Ok(Err(error)) => return Err(error).context("Failed to run command"),
