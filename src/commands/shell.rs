@@ -73,9 +73,13 @@ pub async fn shell(
     command: String,
     ephemeral: Option<bool>,
 ) -> Result<(), PoiseError> {
-    ctx.defer().await?;
-
     let ephemeral = ephemeral.unwrap_or(true);
+
+    if ephemeral {
+        ctx.defer_ephemeral().await?;
+    } else {
+        ctx.defer().await?;
+    }
 
     info!("Running \"{command}\"");
 
