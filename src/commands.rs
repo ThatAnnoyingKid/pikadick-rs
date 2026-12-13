@@ -11,6 +11,7 @@ pub mod quizizz;
 pub mod r6tracker;
 pub mod rule34;
 pub mod sauce_nao;
+pub mod shell;
 pub mod stop;
 pub mod system;
 pub mod tic_tac_toe;
@@ -36,6 +37,7 @@ pub use self::{
     r6tracker::r6tracker,
     rule34::rule34,
     sauce_nao::sauce_nao,
+    shell::shell,
     stop::stop,
     system::system,
     tic_tac_toe::tic_tac_toe,

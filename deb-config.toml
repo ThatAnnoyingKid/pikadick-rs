@@ -4,8 +4,9 @@
 # Put your bot application id here
 # application-id = [APPLICATION_ID]
 
-# Put your bot prefix here
-# prefix = "[PREFIX]"
+# Put the owner user ids here.
+# Only users in this group will be able to run privileged commands.
+# owners = []
 
 # The path to the data directory
 data-dir = "/var/lib/pikadick/data"

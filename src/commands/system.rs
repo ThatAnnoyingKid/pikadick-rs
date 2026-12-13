@@ -181,7 +181,7 @@ impl SystemStats {
                     .map_err(ArcAnyhowError::new)
             })
             .map(format_cpu_frequency)
-            .context("Failed to get cpu frequency")
+            .context("Failed to get CPU frequency")
         {
             Ok(value) => Some(value),
             Err(error) => {
@@ -192,7 +192,7 @@ impl SystemStats {
 
         let min_cpu_frequency = match cache_context
             .get_min_cpu_frequency()
-            .context("Failed to get min cpu frequency")
+            .context("Failed to get min CPU frequency")
         {
             Ok(value) => Some(format_cpu_frequency(value)),
             // Don't warn for unsupported APIs; too noisy.

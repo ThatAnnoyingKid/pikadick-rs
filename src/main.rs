@@ -94,7 +94,7 @@ use url::Url;
 
 type PoiseData = Arc<crate::poise_data::PoiseData>;
 type PoiseError = anyhow::Error;
-type PoiseContext<'a> = poise::Context<'a, PoiseData, PoiseError>;
+type PoiseContext<'a> = poise::ApplicationContext<'a, PoiseData, PoiseError>;
 
 #[global_allocator]
 static GLOBAL: MiMalloc = MiMalloc;
@@ -275,6 +275,7 @@ async fn set_status(ctx: &FrameworkContext<'_, PoiseData, PoiseError>) -> anyhow
 async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
     let config = poise_data.config.clone();
 
+    let owners = config.owners.iter().copied().map(UserId::new).collect();
     let framework_options = poise::FrameworkOptions {
         commands: vec![
             #[cfg(feature = "chat")]
@@ -290,6 +291,7 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
             self::commands::r6tracker(),
             self::commands::rule34(),
             self::commands::sauce_nao(),
+            self::commands::shell(),
             self::commands::stop(),
             self::commands::system(),
             self::commands::tic_tac_toe(),
@@ -301,6 +303,7 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
             self::commands::yodaspeak(),
             self::commands::zalgo(),
         ],
+        owners,
         on_error: |error| {
             (async move {
                 match error {
@@ -321,7 +324,7 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
                     FrameworkError::Command { ctx, error, .. } => {
                         warn!("{error:?}");
 
-                        let result = ctx.reply(format!("{error}")).await;
+                        let result = ctx.reply(format!("Error: {error}")).await;
                         if let Err(error) = result {
                             error!("{error}");
                         }
@@ -335,6 +338,17 @@ async fn setup_client(poise_data: PoiseData) -> anyhow::Result<Client> {
                         let result = ctx
                             .reply(format!(
                                 "Wait {seconds:2} seconds to use that command again."
+                            ))
+                            .await;
+                        if let Err(error) = result {
+                            error!("{error}");
+                        }
+                    }
+                    FrameworkError::NotAnOwner { ctx, .. } => {
+                        let result = ctx
+                            .reply(format!(
+                                "Owner-only command `/{}` cannot be run by non-owners",
+                                ctx.command().name
                             ))
                             .await;
                         if let Err(error) = result {
@@ -432,7 +446,7 @@ fn setup(cli_options: CliOptions) -> anyhow::Result<SetupData> {
         .build()
         .context("Failed to start tokio runtime")?;
 
-    let config = setup::load_config(&cli_options.config)
+    let config = crate::setup::load_config(&cli_options.config)
         .map(Arc::new)
         .context("Failed to load config")?;
 
