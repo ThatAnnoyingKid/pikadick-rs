@@ -8,6 +8,7 @@ use camino::{
     Utf8PathBuf,
 };
 use nd_litert_lm::{
+    Backend,
     Conversation,
     ConversationConfig,
     ConversationMessage,
@@ -15,7 +16,6 @@ use nd_litert_lm::{
     ConversationMessageRole,
     Engine,
     EngineSettings,
-    EngineSettingsBackend,
 };
 use std::{
     collections::HashMap,
@@ -104,9 +104,9 @@ fn task_load_model(model_path: &Utf8Path) -> anyhow::Result<Engine> {
 
     let engine_settings = EngineSettings::new(
         model_path,
-        EngineSettingsBackend::Cpu,
-        Some(EngineSettingsBackend::Cpu),
-        Some(EngineSettingsBackend::Cpu),
+        Backend::Cpu,
+        Some(Backend::Cpu),
+        Some(Backend::Cpu),
     )
     .context("Failed to create engine settings")?;
 
