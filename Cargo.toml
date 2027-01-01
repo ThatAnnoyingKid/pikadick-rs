@@ -23,7 +23,7 @@ deviantart = { git = "https://github.com/adumbidiot/deviantart-rs", default-feat
 iqdb = { path = "./lib/iqdb-rs", default-features = false, features = ["rustls"] }
 itoa = "1.0.19"
 jiff = "1.1.1"
-mimalloc = "0.1.52"
+mimalloc = "3.7.3"
 nd-async-rusqlite = { version = "0.2.0", features = [
   "bundled",
   "blob",

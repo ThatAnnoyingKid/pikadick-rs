@@ -12,7 +12,7 @@ path = "src/cli/main.rs"
 
 [dependencies]
 itoa = "1.0.19"
-quick-xml = { version = "0.42.0", features = ["serialize"] }
+quick-xml = { version = "0.43.0", features = ["serialize"] }
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "brotli", "http2"] }
 serde = { version = "1.0.230", features = ["derive"] }
 thiserror = "2.0.21"
